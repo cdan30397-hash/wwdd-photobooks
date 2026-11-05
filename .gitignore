@@ -1,0 +1,5 @@
+.work/
+.tmp/
+.check/
+node_modules/
+*.zip

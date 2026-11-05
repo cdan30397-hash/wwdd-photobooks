@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>翻页书</title>
+  <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body class="reader-page">
+
+  <header class="reader-bar">
+    <a href="index.html">← 书架</a>
+    <div class="book-name" id="bookName">—</div>
+    <div class="tools">
+      <a href="#" id="restart">从头读</a>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="stage" id="stage">
+      <div class="page-slot left" id="slotLeft"></div>
+      <div class="gutter"></div>
+      <div class="page-slot right" id="slotRight"></div>
+    </div>
+  </main>
+
+  <footer class="reader-foot">
+    <button class="nav-btn" id="prev" type="button" aria-label="上一页">‹</button>
+    <div class="dots" id="dots"></div>
+    <button class="nav-btn" id="next" type="button" aria-label="下一页">›</button>
+  </footer>
+
+  <div class="hint" id="hint">← → 或点击两侧翻页</div>
+
+  <script src="assets/reader.js"></script>
+</body>
+</html>
