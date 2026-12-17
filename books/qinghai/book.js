@@ -5,13 +5,14 @@ window.BOOK = {
   title: "风从湖上来",
   subtitle: "青海 · 2026 秋",
   meta: "2026.10.02 — 2026.10.04",
-  // 本相册的配乐；来自 Apple 官方 30 秒试听，点播来源为网易云。
-  // 想换歌 / 换成完整版：改这里的 src（本地音频或已获授权可直链的地址）。
+  // 本相册的完整音轨：用户确认已获授权，从其提供的 B 站视频提取。
+  // 来源：BV1Nj1kBrENC（https://www.bilibili.com/video/BV1Nj1kBrENC/）。
+  // 真实格式 48 kHz 立体声 AAC（约 186 kbps）；想换歌只改这里的字段。
   music: {
     title: "Episode 33",
     artist: "She Her Her Hers",
-    note: "官方试听 · 30 秒",
-    src: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d9/49/52/d94952e3-e400-d469-c231-0a386026acbc/mzaf_3872420872878615076.plus.aac.p.m4a"
+    note: "完整音轨 · 4:18",
+    src: "books/qinghai/audio/episode-33.m4a"
   },
   spreads: [
     {

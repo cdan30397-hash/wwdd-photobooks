@@ -104,12 +104,12 @@ python scripts/scan_photos.py "C:/path/to/photos" --out .work
 music: {
   title: "Episode 33",
   artist: "She Her Her Hers",
-  note: "官方试听 · 30 秒", // 可选，显示在标题下；<=1050px 时只显示标题
+  note: "完整音轨 · 4:18", // 可选，如实写时长 / 版本；<=1050px 时只显示标题
   src: "books/qinghai/audio/episode-33.m4a" // 本地相对路径或可直链的音频 URL
 }
 ```
 
-- **先拿到有权使用的音源**：用户自己的音频 / CDN 只接受真正的音频直链（mp3 / m4a / ogg / wav），不是歌单网页。只用公开官方试听时，`title/artist/note` 如实写，明确「30 秒试听」，**不要声称完整版**；不抓流媒体、不绕会员、不打包受版权保护的整首歌。平台只有 VIP 才能播时，告诉用户可换成自己的文件或授权直链。
+- **先拿到有权使用的音源**：用户自己的音频 / CDN 只接受真正的音频直链（mp3 / m4a / ogg / wav），不是歌单网页。只用公开官方试听时，`title/artist/note` 如实写，明确「30 秒试听」，**不要声称完整版**。用户明确确认已获授权、并要求从其提供的视频提取音频时，可只取音频流保存到 `books/<id>/audio/` 并在数据注释里记来源；不要绕会员、DRM 或付费墙，也不要仅凭视频标题「无损 / Hi-Res」就声称音质无损，以实测编码 / 码率为准。未获授权时改用用户自己的合法文件或授权直链。
 - **已上线但还没配乐运行时的旧站点**：先把本 skill 的 `assets/book.html`、`assets/assets/reader.js`、`assets/assets/book.css` 同步到站点（注意 skill 的 `assets/` 里再嵌一层 `assets/`），或把新控件的 HTML / CSS / JS 合并进去；只改 `book.js` 不会长出按钮。若站点改过主题色，只合并新样式，不覆盖原有变量。
 - **用户点名了某首歌**：核对歌名、歌手，别放错翻唱 / 混音；选源、试听链接与版权判断见 [references/music.md](references/music.md)。
 
@@ -157,7 +157,7 @@ chrome --headless=new --disable-gpu --no-sandbox --disable-breakpad \
 
 常见翻车点：图片没转 EXIF 方向而横躺；网格里人物被裁掉半张脸（改 `plate`）；正文页忘了写 `case`（旧版 bug，现版本已支持全部页型）；标题在某档宽度被挤成两行。
 
-配了音乐时，验收**不能只看按钮存在**：在真实 Chrome 里至少检查一首有声播放（`paused=false`、`muted=false`、`currentTime` 在走）、静音后 `muted=true` 且仍在走、刷新仍静音、另一首 / 没有音乐的书互不影响、手机宽度（如 390px）按钮没被顶栏藏掉；并实际看桌面 / 窄屏截图。细项和试听时长检查见 [references/music.md](references/music.md)。
+配了音乐时，验收**不能只看按钮存在**：在真实 Chrome 里至少检查一首有声播放（`paused=false`、`muted=false`、`currentTime` 在走）、静音后 `muted=true` 且仍在走、刷新仍静音、另一首 / 没有音乐的书互不影响、手机宽度（如 390px）按钮没被顶栏藏掉；并实际看桌面 / 窄屏截图。确认完整音轨时 `duration` 与真实音频相符（不是 30 秒试听）；试听 / 外链需要联调。细项见 [references/music.md](references/music.md)。
 
 ### 7. 发布
 

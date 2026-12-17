@@ -28,6 +28,7 @@ window.BOOK = {
 ## 选歌与合法音源
 
 1. **首选用户自己的文件或已授权直链**：用户给了 mp3 / m4a / wav，或自己的对象存储 / CDN 音频 URL，核实格式与可访问性，直接使用。用户只要完整版且拥有音频时，这条最可靠。
+   - 用户明确确认已经取得授权并给出可提取来源（例如 B 站视频）时，可以只下载其音轨并保存到 `books/<id>/audio/`；在配置注释记录来源 BV 号 / URL 和授权依据。以用户确认的授权范围为准；若授权仅个人本地使用，就不要上传到公开站点。比较可用音质并保留实际最高的一路，不把标题的「无损 / Hi-Res」当事实（B 站匿名接口对部分视频最高只给 192 kbps 左右的 AAC）。
 2. **用户只给了歌曲名 / 平台链接且没有文件**：先核实歌曲身份（歌名、歌手、专辑 / 版本、时长），再找该平台或唱片公司公开的官方试听片段。
    - Apple iTunes Search 是常可用的公开元数据来源，例如  
      `https://itunes.apple.com/search?term=She%20Her%20Her%20Hers%20Episode%2033&entity=song&country=JP&limit=8`  
@@ -39,9 +40,9 @@ window.BOOK = {
 
 ### 《风从湖上来》的实际选择（供后续维护）
 
-- 用户给出网易云歌曲 id `1311427648`，核对为 **Episode 33 — She Her Her Hers**（专辑 SPIRAL）。
-- 该网易云页面是 VIP 单曲，不适合直接嵌入或抓流；书里用的是 Apple 官方 30 秒试听（`previewUrl`），`note: "官方试听 · 30 秒"`，不是完整版。`src` 在 `books/qinghai/book.js`，以该文件为准；若 Apple 链接失效，按上面方式重新核实并换新预览。
-- 用户想听完整版：把自己的音频放到 `books/qinghai/audio/` 或提供已授权直链，替换 `src` 并删掉「30 秒」标注即可；不需要改阅读器代码。
+- 歌曲最初来自网易云 id `1311427648`，核对为 **Episode 33 — She Her Her Hers**（专辑 SPIRAL）；最初因 VIP 无法直链，曾临时使用 Apple 30 秒试听。
+- **当前**：用户明确确认已取得授权，并提供了 [B 站视频 BV1Nj1kBrENC](https://www.bilibili.com/video/BV1Nj1kBrENC/)；已提取并换为本地 `books/qinghai/audio/episode-33.m4a`，`note: "完整音轨 · 4:18"`，约 258 秒，不再依赖 Apple 外链。文件是原始 DASH 音轨（AAC，容器为 fMP4，改 `.m4a` 后 Chrome 可播），未二次转码。
+- 该视频标题虽写「Hi-Res 无损」，匿名公开接口实际最高一路是 **48 kHz 立体声 AAC，实测平均约 186 kbps，有损**，不是真正无损。要真正无损或更高码率，换成用户有权提供的 FLAC/WAV 或无损源转出的音频，替换同名文件即可；无需改阅读器。若之后 URL / 音源再换，记得同步 `note`。
 
 ## 行为契约（改运行时别破坏）
 
