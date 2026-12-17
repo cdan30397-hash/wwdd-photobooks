@@ -13,6 +13,11 @@
   var nameEl = document.getElementById('bookName');
   var hintEl = document.getElementById('hint');
   var restartEl = document.getElementById('restart');
+  var musicEl = document.getElementById('musicPlayer');
+  var musicToggle = document.getElementById('musicToggle');
+  var musicTitleEl = document.getElementById('musicTitle');
+  var musicSubEl = document.getElementById('musicSub');
+  var musicStatusEl = document.getElementById('musicStatus');
 
   var book = null;
   var i = 0;          // 当前跨页
@@ -44,6 +49,108 @@
       arr.push({ p: sp.right, side: 'right' });
     });
     return arr;
+  }
+
+  /* ---------------- 每本书的配乐 ---------------- */
+  function setupMusic(m) {
+    if (!musicEl || !musicToggle || !m || typeof m.src !== 'string' || !m.src.trim()) return;
+    var title = String(m.title || '配乐').trim();
+    var artist = String(m.artist || '').trim();
+    var track = title + (artist ? ' — ' + artist : '');
+    var detail = [artist, m.note].filter(Boolean).join(' · ');
+    var prefKey = 'photobook:music:' + bookId;
+    var mutedPref = false;
+    try { mutedPref = localStorage.getItem(prefKey) === '1'; } catch (err) {}
+
+    var audio = new Audio();
+    audio.preload = 'metadata';
+    audio.volume = 0.8;
+    audio.muted = mutedPref;
+    audio.src = m.src.trim();
+
+    musicTitleEl.textContent = title;
+    if (detail) musicSubEl.textContent = detail;
+    else musicSubEl.hidden = true;
+    musicEl.hidden = false;
+
+    var lastStatus = '';
+    function setState(state, message) {
+      musicToggle.dataset.state = state;
+      var text;
+      if (state === 'playing') text = '静音：' + track;
+      else if (state === 'muted') text = '取消静音' + (audio.paused ? '并播放' : '') + '：' + track;
+      else if (state === 'ended') text = '重播：' + track;
+      else if (state === 'error') text = '配乐加载失败，点击重试：' + track;
+      else text = '播放配乐：' + track;
+      musicToggle.setAttribute('aria-label', text);
+      musicToggle.title = text;
+      musicToggle.setAttribute('aria-pressed', state === 'muted' ? 'true' : 'false');
+      var status = message || text;
+      if (musicStatusEl && status !== lastStatus) {
+        musicStatusEl.textContent = status;
+        lastStatus = status;
+      }
+    }
+    function refresh() {
+      if (audio.error) return setState('error', '配乐加载失败，点击重试');
+      if (audio.ended) return setState('ended', '配乐播放结束，点击重播');
+      if (audio.paused) {
+        return setState(audio.muted ? 'muted' : 'idle', audio.muted ? '配乐已静音' : '配乐待播放');
+      }
+      setState(audio.muted ? 'muted' : 'playing', audio.muted ? '配乐已静音' : '正在播放配乐：' + title);
+    }
+    function rememberMuted(muted) {
+      mutedPref = muted;
+      audio.muted = muted;
+      try { localStorage.setItem(prefKey, muted ? '1' : '0'); } catch (err) {}
+    }
+    function play() {
+      audio.muted = mutedPref;
+      var pending = audio.play();
+      if (pending && pending.catch) {
+        pending.catch(function (err) {
+          if (err && err.name === 'NotAllowedError') {
+            refresh();
+            musicToggle.title = '浏览器拦截了自动播放，点击播放配乐：' + track;
+            return;
+          }
+          if (err && err.name !== 'AbortError') refresh();
+        });
+      }
+    }
+
+    ['play', 'playing', 'pause', 'volumechange', 'ended'].forEach(function (ev) {
+      audio.addEventListener(ev, refresh);
+    });
+    audio.addEventListener('error', function () {
+      setState('error', '配乐加载失败，点击重试');
+    });
+    musicToggle.addEventListener('click', function () {
+      if (audio.error) {
+        audio.load();
+        rememberMuted(false);
+        play();
+        return;
+      }
+      if (mutedPref) {
+        rememberMuted(false);
+        if (audio.paused || audio.ended) {
+          if (audio.ended) audio.currentTime = 0;
+          play();
+        } else refresh();
+        return;
+      }
+      if (audio.paused || audio.ended) {
+        if (audio.ended) audio.currentTime = 0;
+        play();
+        return;
+      }
+      rememberMuted(true);
+      refresh();
+    });
+
+    refresh();
+    play();
   }
 
   /* ---------------- page markup ---------------- */
@@ -368,8 +475,11 @@
       e.preventDefault();
       goTo(0);
     });
+    setupMusic(book.music);
 
     document.addEventListener('keydown', function (e) {
+      var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+      if ((e.key === ' ' || e.key === 'Enter') && /^(button|a|input|textarea|select)$/.test(tag)) return;
       if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
         e.preventDefault(); next();
       } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {

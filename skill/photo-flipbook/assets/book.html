@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>翻页书</title>
+  <link rel="stylesheet" href="assets/app.css">
+  <link rel="stylesheet" href="assets/book.css">
+</head>
+<body class="reader-page">
+
+  <header class="reader-bar">
+    <a href="index.html">← 书架</a>
+    <div class="book-name" id="bookName">—</div>
+    <div class="tools">
+      <div class="music-player" id="musicPlayer" hidden>
+        <span class="music-info" aria-hidden="true">
+          <span class="music-text">
+            <span class="music-title" id="musicTitle"></span>
+            <span class="music-sub" id="musicSub"></span>
+          </span>
+        </span>
+        <button class="music-toggle" id="musicToggle" type="button" data-state="idle" aria-label="播放配乐" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <g class="music-icon music-icon--playing">
+              <path d="M4 9.25h3.1L11 6.1v11.8l-3.9-3.15H4z"/>
+              <path d="M14.1 8.8a4.4 4.4 0 0 1 0 6.4"/>
+              <path d="M16.7 6.4a8 8 0 0 1 0 11.2"/>
+            </g>
+            <g class="music-icon music-icon--muted">
+              <path d="M4 9.25h3.1L11 6.1v11.8l-3.9-3.15H4z"/>
+              <path d="M14.3 9.2l5.2 5.6M19.5 9.2l-5.2 5.6"/>
+            </g>
+            <g class="music-icon music-icon--idle">
+              <path d="M8.5 6.2v11.6L18.2 12z" fill="currentColor" stroke="none"/>
+            </g>
+          </svg>
+        </button>
+        <span class="music-status" id="musicStatus" role="status" aria-live="polite" aria-atomic="true"></span>
+      </div>
+      <a href="#" id="restart">从头读</a>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <div class="stage" id="stage">
+      <div class="page-slot left" id="slotLeft"></div>
+      <div class="gutter"></div>
+      <div class="page-slot right" id="slotRight"></div>
+    </div>
+  </main>
+
+  <footer class="reader-foot">
+    <button class="nav-btn" id="prev" type="button" aria-label="上一页">‹</button>
+    <div class="dots" id="dots"></div>
+    <button class="nav-btn" id="next" type="button" aria-label="下一页">›</button>
+  </footer>
+
+  <div class="hint" id="hint">← → 或点击两侧翻页</div>
+
+  <script src="assets/reader.js"></script>
+</body>
+</html>
